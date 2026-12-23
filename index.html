@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Gift from Santa 🎅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: #593941;
+      font-family: 'Quicksand', sans-serif;
+    }
+    button { font: inherit; }
+    .screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+    }
+
+    .intro {
+      overflow: hidden;
+      position: relative;
+      background: repeating-linear-gradient(
+        90deg,
+        #f6a8ad 0 42px,
+        #fffaf5 42px 84px
+      );
+    }
+    .intro-card {
+      z-index: 1;
+      width: min(100%, 560px);
+      padding: 32px 24px 28px;
+      border: 3px solid #fff;
+      border-radius: 34px;
+      background: #fffaf5ed;
+      box-shadow: 0 18px 55px #9d425033, 0 0 0 8px #fff6;
+      text-align: center;
+    }
+    .intro-kicker {
+      color: #a64e5b;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .intro h1, .letter-card h1, .letter-card h2 {
+      color: #b64f60;
+      font-family: 'Mountains of Christmas', cursive;
+    }
+    .intro h1 {
+      margin: 8px 0 0;
+      font-size: clamp(2.6rem, 9vw, 4rem);
+      line-height: 1;
+    }
+    .intro h1:focus { outline: none; }
+    .intro-copy {
+      margin: 8px 0 22px;
+      color: #8d646a;
+      font-weight: 600;
+    }
+
+    .mailbox-button {
+      position: relative;
+      display: block;
+      width: min(100%, 300px);
+      height: 330px;
+      margin: 0 auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .mailbox-button:focus-visible {
+      outline: 4px solid #b64f60;
+      outline-offset: 6px;
+      border-radius: 24px;
+    }
+    .mailbox {
+      position: absolute;
+      inset: 14px 18px 24px;
+      filter: drop-shadow(0 13px 10px #8f3d4c35);
+      transition: transform .25s ease;
+    }
+    .mailbox-button:hover .mailbox,
+    .mailbox-button:focus-visible .mailbox { transform: translateY(-7px) rotate(-2deg); }
+    .mailbox-roof {
+      position: absolute;
+      top: 0;
+      left: 10px;
+      width: calc(100% - 20px);
+      height: 125px;
+      border: 5px solid #fff2e8;
+      border-bottom: 0;
+      border-radius: 130px 130px 18px 18px;
+      background: linear-gradient(135deg, #ed7d83, #c94d60);
+    }
+    .mailbox-body {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 190px;
+      border: 5px solid #fff2e8;
+      border-radius: 20px 20px 30px 30px;
+      background: linear-gradient(135deg, #ee8185, #cf4e60);
+    }
+    .mailbox-slot {
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      width: 116px;
+      height: 15px;
+      border: 3px solid #b94a59;
+      border-radius: 20px;
+      background: #883d4b;
+      transform: translateX(-50%);
+    }
+    .mailbox-label {
+      position: absolute;
+      top: 58px;
+      left: 50%;
+      width: 160px;
+      padding: 9px 5px 11px;
+      border: 3px solid #f5d6c9;
+      border-radius: 12px;
+      background: #fff8ec;
+      color: #b64f60;
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.05;
+      transform: translateX(-50%) rotate(-2deg);
+    }
+    .mailbox-label small {
+      display: block;
+      margin-top: 3px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: .72rem;
+      letter-spacing: .06em;
+    }
+    .mailbox-flag {
+      position: absolute;
+      top: 94px;
+      right: -14px;
+      width: 53px;
+      height: 12px;
+      border-radius: 10px 10px 10px 0;
+      background: #f3c66e;
+      transform: rotate(-24deg);
+    }
+    .mailbox-flag::after {
+      position: absolute;
+      top: -25px;
+      left: 2px;
+      width: 7px;
+      height: 38px;
+      border-radius: 6px;
+      background: #f3c66e;
+      content: '';
+    }
+    .mailbox-flower {
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      z-index: 1;
+      font-size: 2.3rem;
+      transform: translate(-50%, -50%);
+    }
+    .mailbox-ground {
+      position: absolute;
+      right: 0;
+      bottom: 7px;
+      left: 0;
+      height: 18px;
+      border-radius: 50%;
+      background: #b04f5d26;
+      filter: blur(2px);
+    }
+    .tap-note {
+      margin: 8px 0 0;
+      color: #985a63;
+      font-size: .9rem;
+      font-weight: 700;
+      animation: nudge 1.5s ease-in-out infinite;
+    }
+    @keyframes nudge { 50% { transform: translateY(4px); } }
+    .intro-foot {
+      margin-top: 14px;
+      color: #b17a7e;
+      font-size: .82rem;
+    }
+
+    .letter-screen {
+      background:
+        radial-gradient(ellipse at 10% 12%, #f9dce6 0 8%, transparent 32%),
+        radial-gradient(ellipse at 90% 85%, #d9eee2 0 10%, transparent 35%),
+        #f3e8fa;
+    }
+    .letter-wrap { width: min(100%, 710px); }
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 12px 4px;
+      padding: 9px 14px;
+      border: 1px solid #e8c5cc;
+      border-radius: 999px;
+      background: #fffaf4cf;
+      color: #965260;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .letter-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(25px, 6vw, 48px);
+      border: 1px solid #fff;
+      border-radius: 12px 12px 30px 12px;
+      background:
+        repeating-linear-gradient(transparent 0 37px, #dfcde98c 38px 39px),
+        #fffdf9;
+      box-shadow: 0 18px 55px #66507726, 0 0 0 8px #fff8;
+    }
+    .letter-card::before {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 56px;
+      width: 2px;
+      background: #f0b8c2a8;
+      content: '';
+    }
+    .letter-content { position: relative; z-index: 1; }
+    .letter-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      color: #a86e83;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .letter-stamp {
+      display: grid;
+      width: 62px;
+      height: 62px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 2px dashed #d88d9b;
+      border-radius: 50%;
+      background: #fce3e6;
+      font-size: 1.7rem;
+      transform: rotate(9deg);
+    }
+    .letter-card h1 {
+      margin: 8px 0 4px;
+      font-size: clamp(2.2rem, 8vw, 3.5rem);
+      line-height: 1;
+    }
+    .letter-subtitle {
+      margin-bottom: 25px;
+      color: #987283;
+      font-size: .94rem;
+      font-weight: 700;
+    }
+    .letter-copy {
+      color: #584a58;
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+    .letter-copy p { margin: 0 0 14px; }
+    .letter-copy .dear { color: #b64f60; font-weight: 700; }
+    .sweet-highlight {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #fae1e8;
+      color: #a84c62;
+      font-weight: 700;
+    }
+    .little-note {
+      margin: 22px 0;
+      padding: 13px 16px;
+      border-left: 4px solid #e6a2ad;
+      border-radius: 0 13px 13px 0;
+      background: #f9edf1;
+      color: #8c5c6e;
+      font-size: .94rem;
+      font-weight: 600;
+    }
+    .letter-tree { margin: 18px 0 8px; text-align: center; font-size: 3rem; }
+    .sticker-row { display: flex; justify-content: center; gap: 10px; margin: 7px 0 18px; }
+    .sticker {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      border: 2px solid white;
+      border-radius: 13px;
+      background: #fbe0e6;
+      box-shadow: 0 3px 8px #a84c621a;
+      font-size: 1.35rem;
+      transform: rotate(-6deg);
+    }
+    .sticker:nth-child(even) { background: #fff1cd; transform: rotate(6deg); }
+    .sticker:nth-child(3) { background: #e2f1e7; transform: rotate(-2deg); }
+    .gift-area {
+      margin-top: 12px;
+      padding: 18px;
+      border: 2px dashed #e8abb5;
+      border-radius: 20px;
+      background: #fff2f1;
+      text-align: center;
+    }
+    .gift-area p { margin-bottom: 8px; color: #a84c62; font-weight: 700; }
+    .gift-button {
+      padding: 8px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: #d77b89;
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 5px 12px #a84c6230;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+    .gift-button:hover { transform: translateY(-2px); background: #c76677; }
+    .gift-reveal {
+      margin: 12px auto 0;
+      padding: 14px;
+      border-radius: 14px;
+      background: #fffaf4;
+      color: #775160;
+      line-height: 1.6;
+      animation: reveal .4s ease both;
+    }
+    .gift-reveal strong { display: block; color: #b64f60; font-family: 'Mountains of Christmas', cursive; font-size: 1.65rem; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    .signoff { margin-top: 23px; color: #66535c; text-align: right; line-height: 1.55; }
+    .signoff strong { display: block; color: #b64f60; font-family: 'Mountains of Christmas', cursive; font-size: 1.7rem; }
+    .signoff small { color: #9a7480; }
+
+    @media (max-width: 480px) {
+      .intro-card { padding: 26px 18px 22px; }
+      .mailbox-button { height: 300px; width: 270px; }
+      .mailbox { inset: 12px 15px 20px; }
+      .letter-card::before { left: 35px; }
+      .letter-topline { font-size: .65rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <section class="screen intro" id="intro" aria-labelledby="intro-title">
+    <div class="intro-card">
+      <p class="intro-kicker">❄️ Special delivery from the North Pole ❄️</p>
+      <h1 id="intro-title" tabindex="-1">You've got<br>a little magic!</h1>
+      <p class="intro-copy">Santa saved something just for you…</p>
+      <button class="mailbox-button" id="openLetter" type="button" aria-label="Open the mailbox and read your gift from Santa">
+        <span class="mailbox-flower" aria-hidden="true">❄️</span>
+        <span class="mailbox" aria-hidden="true">
+          <span class="mailbox-roof"></span>
+          <span class="mailbox-body">
+            <span class="mailbox-slot"></span>
+            <span class="mailbox-label">A gift from<br>Santa<small>JUST FOR YOU ♡</small></span>
+          </span>
+          <span class="mailbox-flag"></span>
+        </span>
+        <span class="mailbox-ground" aria-hidden="true"></span>
+      </button>
+      <p class="tap-note">Tap the cute mailbox to open your letter 💌</p>
+      <p class="intro-foot">Wrapped with love, sparkle & a little North Pole magic ✨</p>
+    </div>
+  </section>
+
+  <section class="screen letter-screen" id="letterScreen" aria-labelledby="letter-title" hidden>
+    <div class="letter-wrap">
+      <button class="back-button" id="backToMail" type="button">← Back to the mailbox</button>
+      <article class="letter-card">
+        <div class="letter-content">
+          <div class="letter-topline">
+            <span>North Pole • Christmas Mail</span>
+            <span class="letter-stamp" aria-hidden="true">🎅</span>
+          </div>
+          <h1 id="letter-title">A letter just for you</h1>
+          <p class="letter-subtitle">A little note from Santa, sealed with love 💌</p>
+          <div class="letter-copy">
+            <p class="dear">My dearest bestie,</p>
+            <p>
+              I asked my elves to find the very best words for you, but even their biggest dictionary
+              couldn't fit all the lovely things I want to say. So I'll start with this:
+              you are the <span class="sweet-highlight">bestest person I have ever met</span>! 🌟
+            </p>
+            <p>
+              Your kindness makes ordinary days feel a little more magical. Your laugh could warm
+              the North Pole, and being your friend is one of life's sweetest gifts. I hope you
+              always               remember how special, loved, and wonderfully you are. 🧸
+            </p>
+            <p>
+              May your Christmas be full of soft blankets, yummy treats, happy surprises, and
+              people who make your heart feel at home. And whenever a day feels a bit grey,
+              remember there's someone cheering for you all the way from the North Pole. 🎄
+            </p>
+          </div>
+          <aside class="little-note">
+            P.S. The reindeer wanted me to tell you that you have the brightest sparkle on the
+            whole Nice List. Rudolph insisted on adding extra glitter. 🦌✨
+          </aside>
+          <div class="letter-tree" aria-hidden="true">🎄</div>
+          <div class="sticker-row" aria-hidden="true">
+            <span class="sticker">⭐</span><span class="sticker">🧸</span>
+            <span class="sticker">☃️</span><span class="sticker">🍭</span><span class="sticker">💝</span>
+          </div>
+          <section class="gift-area" aria-label="A little interactive Christmas gift">
+            <p id="giftPrompt">There's one tiny surprise tucked inside this letter… 🎁</p>
+            <button class="gift-button" id="revealGift" type="button" aria-expanded="false">Open your little gift ✨</button>
+            <div class="gift-reveal" id="giftReveal" aria-live="polite" hidden>
+              <strong>One giant bestie hug! 🤗</strong>
+              Good for unlimited cozy chats, giggles, and love. Redeem anytime — no sleigh required! 💕
+            </div>
+          </section>
+          <div class="signoff">
+            Keep being your wonderful self. I love you so, so much, bbgg! ❤️<br>
+            With all my Christmas love,
+            <strong>Santa Claus 🎅</strong>
+            <small>(and your biggest fan, bbgg 💕)</small>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    const intro = document.getElementById('intro');
+    const letterScreen = document.getElementById('letterScreen');
+    const openLetter = document.getElementById('openLetter');
+    const backToMail = document.getElementById('backToMail');
+    const revealGift = document.getElementById('revealGift');
+    const giftReveal = document.getElementById('giftReveal');
+
+    openLetter.addEventListener('click', () => {
+      intro.hidden = true;
+      letterScreen.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('backToMail').focus();
+    });
+
+    backToMail.addEventListener('click', () => {
+      letterScreen.hidden = true;
+      intro.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('intro-title').focus();
+    });
+
+    revealGift.addEventListener('click', () => {
+      giftReveal.hidden = false;
+      revealGift.setAttribute('aria-expanded', 'true');
+      revealGift.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</body>
+</html>
